@@ -1,0 +1,101 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "lead",
+  "instructions": [
+    "AGENTS.md",
+    ".handoff/STATE.md"
+  ],
+  "permission": {
+    "edit": {
+      "*": "ask",
+      "*.env": "deny",
+      "*.env.*": "deny",
+      "*.pem": "deny",
+      "*.key": "deny",
+      "*.p12": "deny",
+      "*.pfx": "deny"
+    },
+    "bash": {
+      "*": "ask",
+      "rm -rf *": "deny",
+      "git push --force*": "deny",
+      "git reset --hard*": "deny",
+      "curl * | *sh*": "deny",
+      "wget * | *sh*": "deny",
+      "iwr * | iex*": "deny",
+      "cat *.env*": "deny",
+      "type *.env*": "deny"
+    },
+    "skill": {
+      "*": "deny",
+      "task-protocol": "allow",
+      "invariants": "allow",
+      "milestone-gate": "allow",
+      "verify": "allow",
+      "handoff": "allow",
+      "steer": "allow",
+      "mvp": "allow",
+      "promote": "allow",
+      "security-review": "allow",
+      "diagnose": "allow",
+      "tdd-workflow": "allow",
+      "coding-standards": "allow",
+      "api-design": "allow",
+      "backend-patterns": "allow",
+      "verification-loop": "allow",
+      "understand": "allow"
+    }
+  },
+  "command": {
+    "steer": {
+      "description": "Turn operator intent into project configuration: intake, preset overlay, SSOT rewrite, steering log (--quick = 3 questions)",
+      "template": "{file:.opencode/commands/steer.md}\n\n$ARGUMENTS"
+    },
+    "mvp": {
+      "description": "One sentence -> MVP scope (<=5 features), deferred list, REQ IDs, ordered task packets, executable DoD",
+      "template": "{file:.opencode/commands/mvp.md}\n\n$ARGUMENTS"
+    },
+    "promote": {
+      "description": "MVP -> production gap analysis producing task packets (never edits code)",
+      "template": "{file:.opencode/commands/promote.md}\n\n$ARGUMENTS"
+    },
+    "status": {
+      "description": "Show project/preset state, gates, active task, risks, and next action (read-only)",
+      "template": "{file:.opencode/commands/status.md}\n\n$ARGUMENTS"
+    },
+    "plan": {
+      "description": "Create architectural and module implementation plans",
+      "template": "{file:.opencode/commands/plan.md}\n\n$ARGUMENTS",
+      "agent": "architect",
+      "subtask": true
+    },
+    "task": {
+      "description": "Generate self-contained harness-neutral builder task packet in .handoff/tasks/",
+      "template": "{file:.opencode/commands/task.md}\n\n$ARGUMENTS",
+      "agent": "lead",
+      "subtask": true
+    },
+    "research": {
+      "description": "Source and grade external evidence into a labelled research brief",
+      "template": "{file:.opencode/commands/research.md}\n\n$ARGUMENTS",
+      "agent": "research",
+      "subtask": true
+    },
+    "verify": {
+      "description": "Execute deterministic test suites, clean code linters, and milestone gate audits",
+      "template": "{file:.opencode/commands/verify.md}\n\n$ARGUMENTS",
+      "agent": "verifier",
+      "subtask": true
+    },
+    "handoff": {
+      "description": "Record session state, milestone progress, and risks to .handoff/latest.md",
+      "template": "{file:.opencode/commands/handoff.md}\n\n$ARGUMENTS"
+    },
+    "refactor": {
+      "description": "Create behavior-preserving refactor task packet with characterization tests",
+      "template": "{file:.opencode/commands/refactor.md}\n\n$ARGUMENTS",
+      "agent": "architect",
+      "subtask": true
+    }
+  }
+}

@@ -1,0 +1,35 @@
+# Secrets & local environment
+.env
+.env.*
+!.env.example
+.envrc
+*.secrets
+*.enc
+*.pem
+*.key
+*.p12
+*.pfx
+*.kdbx
+.aws/
+.ssh/
+*credential*
+
+# Databases, logs & local artifacts
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+logs/
+data/
+reports/
+
+# Worktrees & caches
+.worktrees/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+node_modules/
+.venv/
+dist/
+build/
